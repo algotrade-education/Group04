@@ -1,0 +1,8 @@
+pandas
+numpy
+pyyaml
+requests
+websocket-client
+kafka-python
+redis
+psycopg

@@ -1,0 +1,92 @@
+project:
+  name: MomentumMicrostructure
+  instrument: VN30F1M
+  timezone: Asia/Ho_Chi_Minh
+
+data:
+  data_dir: data
+  raw_ticks_csv: raw_ticks.csv
+  intraday_features_csv: intraday_features.csv
+  backtest_results_csv: backtest_results.csv
+  signals_csv: signals.csv
+
+sample_data:
+  input_json: ../redis_latest.json
+
+market:
+  tick_size: 0.1
+  contract_multiplier: 100000
+  trading_hours:
+    start: "08:45:00"
+    end: "14:45:00"
+
+features:
+  bar_minutes: 1
+  fast_ema: 8
+  slow_ema: 21
+  trend_ema: 55
+  atr_window: 20
+  imbalance_levels: 3
+  imbalance_threshold: 0.12
+  min_spread_ticks: 1
+  max_spread_ticks: 4
+  breakout_lookback: 12
+  cooldown_bars: 4
+
+risk:
+  position_size: 6
+  max_position_size: 6
+  stop_atr: 1.15
+  take_profit_atr: 2.1
+  trailing_atr: 0.9
+  max_holding_bars: 18
+  daily_loss_limit: 1500000
+  loss_cooldown_bars: 4
+  one_position_at_a_time: true
+
+costs:
+  fee_per_contract: 20000
+  slippage_ticks: 1
+
+regime_adaptive:
+  max_spread_ticks: 4
+  imbalance_threshold: 0.12
+  imbalance_persistence_bars: 3
+  volume_z_threshold: 0.25
+  min_trend_strength: 0.35
+  max_dead_atr_ticks: 2.0
+  high_vol_atr_ticks: 18.0
+  range_zscore_entry: 1.35
+  range_zscore_exit: 0.25
+  stop_atr: 1.15
+  take_profit_atr: 2.1
+  trailing_atr: 0.9
+  max_holding_bars: 18
+  cooldown_bars: 4
+  allow_mean_reversion: true
+
+optimization:
+  fast_ema: [6, 8, 10]
+  slow_ema: [18, 21, 26]
+  imbalance_threshold: [0.08, 0.12, 0.16]
+  breakout_lookback: [15, 20, 30]
+  take_profit_atr: [2.0, 2.4, 3.0]
+
+papertrade:
+  rest_base_url: "https://papertrade.algotrade.vn/accounting"
+  socket_connect_host: "papertrade.algotrade.vn"
+  socket_connect_port: 5001
+  target_comp_id: "SERVER"
+  sender_comp_id_env: "SENDER_COMP_ID"
+  username_env: "PAPER_USERNAME"
+  password_env: "PAPER_PASSWORD"
+  account_env: "PAPER_ACCOUNT_ID_D1"
+
+market_data:
+  bootstrap_servers_env: "PAPERBROKER_KAFKA_BOOTSTRAP_SERVERS"
+  username_env: "PAPERBROKER_KAFKA_USERNAME"
+  password_env: "PAPERBROKER_KAFKA_PASSWORD"
+  env_id_env: "PAPERBROKER_ENV_ID"
+  redis_host_env: "MARKET_REDIS_HOST"
+  redis_port_env: "MARKET_REDIS_PORT"
+  redis_password_env: "MARKET_REDIS_PASSWORD"
